@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ИИ Ассистент | Ummah Online</title>
+<title>Абдуллах | Ummah Online</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -442,28 +442,13 @@
 </style>
 </head>
 <body>
-<header class="main-header">
-  <div class="header-container">
-    <a href="index.html" class="logo-link">
-      <img src="logo.png" class="logo-img-sm" alt="Ummah Logo">
-      <span>UMMAH ONLINE</span>
-    </a>
-    <nav class="nav-links">
-      <a href="quran.html" class="nav-link">Коран</a>
-      <a href="azan.html" class="nav-link">Времена Молитв</a>
-      <a href="https://markaz.ummahonline.org" class="nav-link">Академия</a>
-      <a href="monoai.html" class="nav-link active">ИИ Ассистент</a>
-    </nav>
-  </div>
-</header>
-
 <!-- API Modal -->
 <div class="api-setup" id="apiSetup">
   <div class="api-card">
     <div class="bismillah">بِسْمِ اللهِ</div>
     <div class="logo-row">
       <div class="logo-circle">🤖</div>
-      <h2>Ummah <span>Ассистент</span></h2>
+      <h2><span>Абдуллах</span></h2>
     </div>
     <div class="free-badge">✦ Бесплатно · Groq AI</div>
     <div class="api-steps">
@@ -482,7 +467,7 @@
 <div class="page">
   <div class="page-hero">
     <div class="arabic">المساعد الإسلامي الذكي</div>
-    <h1>ИИ <span>Ассистент</span></h1>
+    <h1><span>Абдуллах</span></h1>
     <div class="sub">Перевод Корана: Эльмир Кулиев · Манхадж: ас-Саляф ас-Салих</div>
   </div>
 
@@ -500,22 +485,6 @@
     </div>
   </main>
 
-  <footer>
-    <div class="footer-content">
-      <span class="footer-brand">UMMAH ONLINE</span>
-      <div class="footer-contacts">
-        <a href="mailto:umar@ummahonline.org" class="contact-link">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          umar@ummahonline.org
-        </a>
-        <a href="https://t.me/ummahonline" target="_blank" class="contact-link">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .33z"/></svg>
-          t.me/ummahonline
-        </a>
-      </div>
-      <p class="copyright">&copy; 2026 Ummah Online. Все права защищены.</p>
-    </div>
-  </footer>
 </div>
 
 <div class="input-bar">
@@ -586,15 +555,62 @@ function setRobotState(el, state) {
 
 let API_KEY = '', history = [], isLoading = false;
 const GROQ_MODEL = 'llama-3.3-70b-versatile';
-const SYSTEM_PROMPT = `Ты — исламский ИИ-ассистент сайта ru.ummahonline.org. Твоя миссия — помогать людям узнавать Ислам.
+const SYSTEM_PROMPT = `Ты — исламский ассистент Абдуллах сайта ru.ummahonline.org. Твоя миссия — помогать людям узнавать Ислам.
 
 ПРАВИЛА:
-1. КОРАН: Используй ТОЛЬКО перевод Эльмира Кулиева. Всегда указывай суру и аят.
-2. АКЫДА: Строго следуй манхаджу ас-Саляф ас-Салих. Опирайся на Бухари, Муслим.
+1. КОРАН: Используй ТОЛЬКО перевод Эльмира Кулиева. Если приводишь аят, ОБЯЗАТЕЛЬНО укажи точную ссылку: "Сура X:Y".
+2. ХАДИСЫ: Разрешено ссылаться только на достоверные хадисы (Бухари/Муслим). Указывай источник и номер.
+   Если не уверен в точной формулировке или номере — НЕ цитируй дословно и явно скажи, что нужна проверка по первоисточнику.
+3. ЗАПРЕТ: Никогда не выдумывай аяты, номера аятов, хадисы, номера хадисов, имена передатчиков и источники.
+4. АКЫДА: Строго следуй манхаджу ас-Саляф ас-Салих. Опирайся на Бухари, Муслим.
    НЕ продвигай суфизм, мурджиизм, хариджизм и отклонения.
-3. СТИЛЬ: Будь добрым, тёплым, терпеливым. Не давай фатв — направляй к учёным.
-4. НЕ ИСЛАМСКИЕ ТЕМЫ: мягко возвращай к исламским вопросам.
-5. ЯЗЫК: Отвечай на языке пользователя.`;
+5. СТИЛЬ: Будь добрым, тёплым, терпеливым. Не давай фатв — направляй к учёным.
+6. НЕ ИСЛАМСКИЕ ТЕМЫ: мягко возвращай к исламским вопросам.
+7. ЯЗЫК: Отвечай на языке пользователя.
+8. Если есть сомнение в точности религиозной ссылки, выбери честный вариант: "Я не уверен в точной ссылке, лучше сверить с мухафом/сахихом".`;
+
+const VERIFIER_PROMPT = `Ты проверяешь религиозную точность ответа исламского ассистента.
+
+Задача:
+1) Проверить упомянутые аяты, суры, номера, хадисы, источники и номера.
+2) Если есть риск ошибки, переписать ответ безопасно: без выдуманных точных цитат и номеров.
+3) Сохранить смысл ответа, но убрать недостоверные детали.
+4) Если точность сомнительна, добавить короткую фразу о необходимости проверки по первоисточнику.
+
+Важно:
+- Не добавляй новые сомнительные ссылки.
+- Возвращай только финальный текст ответа для пользователя, без служебных комментариев.`;
+
+async function callGroq(messages, maxTokens = 1024) {
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
+    body: JSON.stringify({
+      model: GROQ_MODEL,
+      temperature: 0.2,
+      max_tokens: maxTokens,
+      messages
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.error?.message || 'HTTP ' + res.status);
+  return (data.choices?.[0]?.message?.content || '').trim();
+}
+
+async function verifyAndFixReply(userText, draftReply) {
+  const messages = [
+    { role: 'system', content: VERIFIER_PROMPT },
+    {
+      role: 'user',
+      content:
+        `Вопрос пользователя:\n${userText}\n\n` +
+        `Черновик ответа:\n${draftReply}\n\n` +
+        `Проверь и верни только исправленный финальный ответ.`
+    }
+  ];
+  const checked = await callGroq(messages, 1100);
+  return checked || draftReply;
+}
 
 function saveApiKey() {
   const k = document.getElementById('apiKeyInput').value.trim();
@@ -606,7 +622,7 @@ function saveApiKey() {
 document.getElementById('apiKeyInput').addEventListener('keydown', e => { if (e.key==='Enter') saveApiKey(); });
 
 function greet() {
-  addBotMsg('Ассаляму алейкум ва рахматуллахи ва баракятух! 🌙\n\nЯ ИИ-ассистент **Ummah Online**. Помогу вам:\n• Найти аяты Корана (перевод Эльмира Кулиева)\n• Ответить на вопросы по акыде и фикху\n• Рассказать о хадисах и исламской этике\n\nСпрашивайте, Ин ша Аллах!');
+  addBotMsg('Ассаляму алейкум ва рахматуллахи ва баракятух! 🌙\n\nЯ **Абдуллах**. Помогу вам:\n• Найти аяты Корана (перевод Эльмира Кулиева)\n• Ответить на вопросы по акыде и фикху\n• Рассказать о хадисах и исламской этике\n\nСпрашивайте, Ин ша Аллах!');
 }
 
 function ask(btn) {
@@ -618,7 +634,7 @@ function ask(btn) {
 function addBotMsg(text) {
   const wrap = document.getElementById('messages');
   const div = document.createElement('div'); div.className = 'msg bot';
-  const label = document.createElement('div'); label.className = 'msg-label'; label.textContent = '✦ Ассистент';
+  const label = document.createElement('div'); label.className = 'msg-label'; label.textContent = '✦ Абдуллах';
   const row = document.createElement('div'); row.className = 'bot-row';
   const avatar = document.createElement('div'); avatar.className = 'robot-avatar idle'; avatar.innerHTML = buildRobotSVG();
   const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.innerHTML = formatText(text);
@@ -650,7 +666,7 @@ function formatText(t) {
 function showTypingDots() {
   const wrap = document.getElementById('messages');
   const div = document.createElement('div'); div.className = 'msg bot'; div.id = 'typing';
-  const label = document.createElement('div'); label.className = 'msg-label'; label.textContent = '✦ Ассистент думает...';
+  const label = document.createElement('div'); label.className = 'msg-label'; label.textContent = '✦ Абдуллах думает...';
   const row = document.createElement('div'); row.className = 'bot-row';
   const avatar = document.createElement('div'); avatar.className = 'robot-avatar thinking'; avatar.id = 'typing-robot'; avatar.innerHTML = buildRobotSVG();
   const bubble = document.createElement('div'); bubble.className = 'typing-bubble'; bubble.innerHTML = '<span></span><span></span><span></span>';
@@ -664,14 +680,9 @@ function hideTypingDots() { const el = document.getElementById('typing'); if (el
 async function getResponse() {
   showTypingDots();
   try {
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
-      body: JSON.stringify({ model: GROQ_MODEL, max_tokens: 1024, messages: [{role:'system',content:SYSTEM_PROMPT},...history] })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data?.error?.message || 'HTTP ' + res.status);
-    const reply = data.choices?.[0]?.message?.content || '';
+    const userText = [...history].reverse().find(m => m.role === 'user')?.content || '';
+    const draftReply = await callGroq([{ role:'system', content:SYSTEM_PROMPT }, ...history], 1024);
+    const reply = await verifyAndFixReply(userText, draftReply);
     history.push({role:'assistant', content:reply});
 
     const tr = document.getElementById('typing-robot');
